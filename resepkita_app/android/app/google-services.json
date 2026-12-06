@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "70345302258",
+    "project_id": "resepkita-8b679",
+    "storage_bucket": "resepkita-8b679.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:70345302258:android:ddf9d4a243c7f0cf14b06b",
+        "android_client_info": {
+          "package_name": "com.example.resepkita_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGEmkIgZ_zGkr1bHr_E0B8QQmPmA0Jq_I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
