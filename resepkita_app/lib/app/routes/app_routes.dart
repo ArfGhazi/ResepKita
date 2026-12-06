@@ -7,4 +7,5 @@ class AppRoutes {
   static const detail = '/detail';
   static const notes = '/notes';
   static const profile = '/profile';
+  static const settings = '/settings';
 }

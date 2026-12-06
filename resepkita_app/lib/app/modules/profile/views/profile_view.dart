@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
+import 'package:resepkita_app/app/routes/app_routes.dart';
+
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
 
@@ -54,7 +56,10 @@ class _ProfileViewState extends State<ProfileView> {
 
       final currentUser = FirebaseAuth.instance.currentUser;
 
-      if (currentUser == null) return;
+      if (currentUser == null) {
+        setState(() => isUpdating = false);
+        return;
+      }
 
       await currentUser.updateDisplayName(newName);
       await currentUser.reload();
@@ -86,6 +91,7 @@ class _ProfileViewState extends State<ProfileView> {
         : 'Pengguna ResepKita';
 
     final email = user?.email ?? '-';
+    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
       appBar: AppBar(
@@ -93,7 +99,6 @@ class _ProfileViewState extends State<ProfileView> {
           'Profil Saya',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        foregroundColor: const Color(0xFF2E7D32),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -101,22 +106,19 @@ class _ProfileViewState extends State<ProfileView> {
           child: Column(
             children: [
               const SizedBox(height: 24),
-
               CircleAvatar(
                 radius: 55,
-                backgroundColor: const Color(0xFFE8F5E9),
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                 child: Text(
-                  displayName.isNotEmpty ? displayName[0].toUpperCase() : 'U',
-                  style: const TextStyle(
+                  displayName[0].toUpperCase(),
+                  style: TextStyle(
                     fontSize: 42,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E7D32),
+                    color: primaryColor,
                   ),
                 ),
               ),
-
               const SizedBox(height: 18),
-
               Text(
                 displayName,
                 style: const TextStyle(
@@ -125,25 +127,17 @@ class _ProfileViewState extends State<ProfileView> {
                 ),
                 textAlign: TextAlign.center,
               ),
-
               const SizedBox(height: 6),
-
               Text(
                 email,
                 style: const TextStyle(fontSize: 14, color: Colors.grey),
               ),
-
               const SizedBox(height: 32),
-
               Card(
-                elevation: 1,
                 child: Column(
                   children: [
                     ListTile(
-                      leading: const Icon(
-                        Icons.person_outline,
-                        color: Color(0xFF2E7D32),
-                      ),
+                      leading: Icon(Icons.person_outline, color: primaryColor),
                       title: const Text('Nama Pengguna'),
                       subtitle: Text(displayName),
                       trailing: IconButton(
@@ -152,25 +146,29 @@ class _ProfileViewState extends State<ProfileView> {
                         tooltip: 'Edit nama',
                       ),
                     ),
-
                     const Divider(height: 1),
-
                     ListTile(
-                      leading: const Icon(
-                        Icons.email_outlined,
-                        color: Color(0xFF2E7D32),
-                      ),
+                      leading: Icon(Icons.email_outlined, color: primaryColor),
                       title: const Text('Email'),
                       subtitle: Text(email),
                     ),
                   ],
                 ),
               ),
-
+              const SizedBox(height: 16),
+              Card(
+                child: ListTile(
+                  leading: Icon(Icons.settings_outlined, color: primaryColor),
+                  title: const Text('Pengaturan'),
+                  subtitle: const Text('Tema dan informasi aplikasi'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.pushNamed(context, AppRoutes.settings);
+                  },
+                ),
+              ),
               const SizedBox(height: 24),
-
-              if (isUpdating)
-                const CircularProgressIndicator(color: Color(0xFF2E7D32)),
+              if (isUpdating) CircularProgressIndicator(color: primaryColor),
             ],
           ),
         ),

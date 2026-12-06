@@ -7,6 +7,7 @@ import 'package:resepkita_app/app/modules/home/views/home_view.dart';
 import 'package:resepkita_app/app/modules/detail/views/detail_view.dart';
 import 'package:resepkita_app/app/modules/notes/views/notes_view.dart';
 import 'package:resepkita_app/app/modules/profile/views/profile_view.dart';
+import 'package:resepkita_app/app/modules/settings/views/settings_view.dart';
 
 import 'app_routes.dart';
 
@@ -41,6 +42,10 @@ class AppPages {
 
       case AppRoutes.profile:
         page = isAuthenticated ? const ProfileView() : const LoginView();
+        break;
+
+      case AppRoutes.settings:
+        page = isAuthenticated ? const SettingsView() : const LoginView();
         break;
 
       default:
