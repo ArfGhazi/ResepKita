@@ -90,8 +90,8 @@ class HomeView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader(),
-            _buildSearchField(),
+            _buildHeader(context),
+            _buildSearchField(context),
             _buildCategorySection(),
             Expanded(child: _buildRecipeContent(context)),
           ],
@@ -100,7 +100,7 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.fromLTRB(20, 12, 20, 16),
       child: Column(
@@ -120,7 +120,7 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildSearchField() {
+  Widget _buildSearchField(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: TextField(
@@ -129,7 +129,7 @@ class HomeView extends StatelessWidget {
           hintText: 'Cari resep makanan...',
           prefixIcon: const Icon(Icons.search),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
           contentPadding: const EdgeInsets.symmetric(vertical: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
@@ -164,7 +164,9 @@ class HomeView extends StatelessWidget {
                 selected: isSelected,
                 selectedColor: const Color(0xFF2E7D32),
                 labelStyle: TextStyle(
-                  color: isSelected ? Colors.white : Colors.black87,
+                  color: isSelected
+                      ? Colors.white
+                      : Theme.of(context).colorScheme.onSurface,
                   fontWeight: FontWeight.w500,
                 ),
                 onSelected: (_) {
@@ -215,7 +217,7 @@ class HomeView extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       elevation: 1,
-      color: Colors.white,
+      color: Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: () {
@@ -236,7 +238,9 @@ class HomeView extends StatelessWidget {
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      color: Colors.grey.shade200,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerHighest,
                       alignment: Alignment.center,
                       child: const Icon(
                         Icons.restaurant,
